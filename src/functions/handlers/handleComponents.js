@@ -2,6 +2,8 @@ const fs = require("fs");
 
 module.exports = (client) => {
   client.handleComponents = async () => {
+    // Sem botões por enquanto: a pasta pode nem existir.
+    if (!fs.existsSync("./src/components")) return;
     const componentFolders = fs.readdirSync("./src/components");
     for (const folder of componentFolders) {
       const componentFiles = fs

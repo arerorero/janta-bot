@@ -3,10 +3,14 @@ const { Client, Collection, GatewayIntentBits } = require("discord.js");
 const fs = require("fs");
 
 const { token } = process.env;
-const client = new Client({ intents: GatewayIntentBits.Guilds });
+const client = new Client({
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates],
+});
 client.commands = new Collection();
 client.buttons = new Collection();
 client.commandArray = [];
+client.sequestros = new Map(); // guildId -> id de quem ligou o /sequestro
+client.aniquilando = new Set(); // ids de quem está sendo aniquilado agora
 
 const functionsFolders = fs.readdirSync("./src/functions");
 for (const folder of functionsFolders) {
